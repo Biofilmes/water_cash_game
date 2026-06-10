@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroMatch ✨ Universo dos Signos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1e0b36 0%, #4a196e 100%);
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --primary: #ff7eb3;
+            --secondary: #7e57c2;
+            --text-light: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255, 126, 179, 0.5);
+        }
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        /* Signos Grid */
+        .signs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .sign-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .sign-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 126, 179, 0.3);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .sign-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .sign-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Modal Info */
+        #info-modal {
+            display: none;
+            background: rgba(0, 0, 0, 0.8);
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2c1654, #1a0b2e);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 80%;
+            text-align: center;
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Casamento / Sinastria */
+        .match-section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .selectors {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        select {
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: none;
+            background: #fff;
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button:hover {
+            background: #ff5e9e;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        #match-result {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            min-height: 50px;
+        }
+
+        /* Promo Ebook */
+        .promo-section {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .promo-section a {
+            display: inline-block;
+            margin-top: 10px;
+            background: #333;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .promo-section a:hover {
+            background: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            width: 100%;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .pix-email {
+            color: var(--primary);
+            font-weight: bold;
+            user-select: all;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ AstroMatch ✨</h1>
+        <p>Explore o universo, conheça as personalidades e descubra o amor perfeito!</p>
+    </header>
+
+    <div class="container">
+        <!-- Grid de Signos -->
+        <h3>Escolha um signo para ver as características</h3>
+        <div class="signs-grid" id="signs-container">
+            <!-- Gerado via JS -->
+        </div>
+
+        <!-- Calculadora de Casamento -->
+        <div class="match-section">
+            <h2>💖 Teste de Casamento Astrológico 💖</h2>
+            <p>O que acontece se esses dois signos casarem?</p>
+            <div class="selectors">
+                <select id="sign1">
+                    <option value="" disabled selected>Escolha o 1º Signo</option>
+                </select>
+                <select id="sign2">
+                    <option value="" disabled selected>Escolha o 2º Signo</option>
+                </select>
+            </div>
+            <button onclick="calculateMatch()">Ver Destino do Casal ✨</button>
+            <div id="match-result"></div>
+        </div>
+
+        <!-- Recomendação de E-book -->
+        <div class="promo-section">
+            <h3>📖 Mergulhe Ainda Mais no Seu Mapa!</h3>
+            <p>Quer dominar a astrologia e entender tudo sobre os astros na sua vida?</p>
+            <a href="https://www.amazon.com.br/dp/B0D2PNKTB1" target="_blank">Acessar E-book Agora 🚀</a>
+        </div>
+    </div>
+
+    <!-- Modal de Informações -->
+    <div id="info-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Signo</h2>
+            <h1 id="modal-emoji" style="margin: 0; font-size: 3rem;">🌟</h1>
+            <p><strong style="color: var(--primary)">Elemento:</strong> <span id="modal-element"></span></p>
+            <p id="modal-desc" style="line-height: 1.6;"></p>
+        </div>
+    </div>
+
+    <!-- Rodapé de Contribuição -->
+    <footer>
+        <p>Gostou do app? Apoie o projeto! ☕</p>
+        <p>Contribuições via Pix (Brasil) / Paypal:<br> <span class="pix-email">biofilmes@gmail.com</span></p>
+    </footer>
+
+    <script>
+        const zodiacData = [
+            { id: "aries", name: "Áries", emoji: "♈", element: "Fogo", desc: "Corajoso, pioneiro e enérgico. Áries é o primeiro a agir e adora um desafio. Ousadia é seu sobrenome!" },
+            { id: "touro", name: "Touro", emoji: "♉", element: "Terra", desc: "Leal, paciente e amante do conforto. Valoriza a estabilidade, a boa comida e as conexões duradouras." },
+            { id: "gemeos", name: "Gêmeos", emoji: "♊", element: "Ar", desc: "Curioso, comunicativo e adaptável. Tem a mente rápida e adora fazer novas amizades e aprender coisas novas." },
+            { id: "cancer", name: "Câncer", emoji: "♋", element: "Água", desc: "Intuitivo, sentimental e protetor. A família e o lar são fundamentais. Ama com muita profundidade." },
+            { id: "leao", name: "Leão", emoji: "♌", element: "Fogo", desc: "Carismático, generoso e líder natural. Adora brilhar e fazer as pessoas ao seu redor se sentirem especiais." },
+            { id: "virgem", name: "Virgem", emoji: "♍", element: "Terra", desc: "Analítico, prestativo e detalhista. Gosta de ter tudo organizado e está sempre pronto para ajudar." },
+            { id: "libra", name: "Libra", emoji: "♎", element: "Ar", desc: "Diplomático, charmoso e amante da beleza. Busca sempre a harmonia e o equilíbrio nas relações." },
+            { id: "escorpiao", name: "Escorpião", emoji: "♏", element: "Água", desc: "Intenso, misterioso e apaixonado. Quando se entrega, é de corpo e alma. Possui uma intuição fortíssima." },
+            { id: "sagitario", name: "Sagitário", emoji: "♐", element: "Fogo", desc: "Aventureiro, otimista e filosófico. Ama a liberdade, viagens e está sempre em busca da verdade." },
+            { id: "capricornio", name: "Capricórnio", emoji: "♑", element: "Terra", desc: "Focado, responsável e ambicioso. Sabe construir bases sólidas para o futuro com muito trabalho duro." },
+            { id: "aquario", name: "Aquário", emoji: "♒", element: "Ar", desc: "Inovador, independente e humanitário. Pensa fora da caixa e valoriza a liberdade intelectual." },
+            { id: "peixes", name: "Peixes", emoji: "♓", element: "Água", desc: "Sonhador, empático e artístico. Absorve as emoções do mundo e tem uma alma profundamente sensível." }
+        ];
+
+        const matchRules = {
+            "Fogo-Fogo": "Uma paixão explosiva! Vocês têm muita energia juntos, só cuidado com a disputa por quem manda! 🔥",
+            "Terra-Terra": "Um casamento super estável e seguro. Construirão um império financeiro e familiar juntos. 🌿",
+            "Ar-Ar": "Casais que não param de conversar! A mente de vocês se conecta perfeitamente. Nunca cairão na rotina. 💨",
+            "Água-Água": "Profundidade oceânica! Muito romance, choros emocionados e uma intuição surreal entre os dois. 🌊",
+            "Fogo-Ar": "Combinação perfeita! O Ar alimenta o Fogo. A relação será cheia de entusiasmo, ideias e aventuras. ✨",
+            "Fogo-Terra": "Desafiador, mas possível. A Terra dá os pés no chão que o Fogo precisa, e o Fogo traz alegria para a Terra.",
+            "Fogo-Água": "Fervura total! Vocês fervem de tesão e intensidade, mas precisam lidar com dramas de vez em quando.",
+            "Terra-Ar": "O lado prático encontra as ideias. Requer paciência, pois a Terra quer planejar e o Ar quer voar.",
+            "Terra-Água": "Como chuva caindo na plantação: vocês se nutrem lindamente! Relação muito romântica e construtiva.",
+            "Ar-Água": "A Razão e a Emoção. Vai dar trabalho equilibrar a mente e os sentimentos, mas o aprendizado é lindo!"
+        };
+
+        const signsContainer = document.getElementById('signs-container');
+        const sign1Select = document.getElementById('sign1');
+        const sign2Select = document.getElementById('sign2');
+
+        // Inicializar a aplicação
+        zodiacData.forEach(sign => {
+            // Criar botões no Grid
+            const card = document.createElement('div');
+            card.className = 'sign-card';
+            card.innerHTML = `<div class="sign-emoji">${sign.emoji}</div><div class="sign-name">${sign.name}</div>`;
+            card.onclick = () => openModal(sign);
+            signsContainer.appendChild(card);
+
+            // Adicionar opções nos selects
+            sign1Select.innerHTML += `<option value="${sign.id}">${sign.emoji} ${sign.name}</option>`;
+            sign2Select.innerHTML += `<option value="${sign.id}">${sign.emoji} ${sign.name}</option>`;
+        });
+
+        // Funções do Modal
+        function openModal(sign) {
+            document.getElementById('modal-title').innerText = sign.name;
+            document.getElementById('modal-emoji').innerText = sign.emoji;
+            document.getElementById('modal-element').innerText = sign.element;
+            document.getElementById('modal-desc').innerText = sign.desc;
+            document.getElementById('info-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('info-modal').style.display = 'none';
+        }
+
+        // Fechar modal clicando fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('info-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Função de Sinastria (Casamento)
+        function calculateMatch() {
+            const s1 = sign1Select.value;
+            const s2 = sign2Select.value;
+            const resultDiv = document.getElementById('match-result');
+
+            if(!s1 || !s2) {
+                resultDiv.innerText = "Por favor, escolha dois signos para ver o resultado! 🔮";
+                resultDiv.style.color = "#ff4d4d";
+                return;
+            }
+
+            const signA = zodiacData.find(s => s.id === s1);
+            const signB = zodiacData.find(s => s.id === s2);
+            
+            const combo1 = `${signA.element}-${signB.element}`;
+            const combo2 = `${signB.element}-${signA.element}`;
+
+            let msg = matchRules[combo1] || matchRules[combo2] || "Os astros dizem que com amor, tudo se resolve! ❤️";
+
+            resultDiv.style.color = "var(--primary)";
+            resultDiv.innerHTML = `<strong>${signA.name} & ${signB.name}:</strong><br><br>${msg}`;
+        }
+    </script>
+</body>
+</html>
